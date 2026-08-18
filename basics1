@@ -1,0 +1,228 @@
+
+# 1. STRING MANIPULATION
+
+
+def reverse_string(s: str) -> str:
+    """
+    Question: Given a string, return its reverse.
+    
+    Example:
+        Input: "python"
+        Output: "nohtyp"
+        
+    Time Complexity: O(n) - We visit each character once.
+    Space Complexity: O(n) - A new string of the same length is created.
+    """
+    # Python slicing syntax [start:stop:step]. 
+    # A step of -1 traverses the string backwards.
+    return s[::-1]
+
+
+def is_palindrome(s: str) -> bool:
+    """
+    Question: Check if a string reads the same forward and backward.
+    
+    Example:
+        Input: "radar" -> Output: True
+        Input: "hello" -> Output: False
+        
+    Time Complexity: O(n)
+    Space Complexity: O(1) using the two-pointer approach.
+    """
+    # Normalize string to lowercase and remove spaces for accurate checking
+    clean_s = "".join(s.split()).lower()
+    
+    left = 0
+    right = len(clean_s) - 1
+    
+    while left < right:
+        if clean_s[left] != clean_s[right]:
+            return False
+        left += 1
+        right -= 1
+        
+    return True
+
+
+# 2. ARRAYS AND LISTS
+
+
+def find_largest_and_smallest(nums: list) -> tuple:
+    """
+    Question: Find the maximum and minimum numbers in an unsorted list.
+    
+    Example:
+        Input: [3, 1, 8, 5, 2]
+        Output: (8, 1)
+        
+    Time Complexity: O(n) - Single pass through the list.
+    Space Complexity: O(1) - Only storing two variables.
+    """
+    if not nums:
+        return None, None
+        
+    smallest = nums[0]
+    largest = nums[0]
+    
+    for num in nums:
+        if num < smallest:
+            smallest = num
+        if num > largest:
+            largest = num
+            
+    return largest, smallest
+
+
+def remove_duplicates(nums: list) -> list:
+    """
+    Question: Remove all duplicate values from a list while maintaining order.
+    
+    Example:
+        Input: [1, 2, 2, 3, 4, 4, 1]
+        Output: [1, 2, 3, 4]
+        
+    Time Complexity: O(n) - Lookup in a set is O(1) on average.
+    Space Complexity: O(n) - To store unique elements in the set and new list.
+    """
+    seen = set()
+    unique_list = []
+    
+    for num in nums:
+        if num not in seen:
+            seen.add(num)
+            unique_list.append(num)
+            
+    return unique_list
+
+
+# ------------------------------------------------------------------------------
+# 3. SEARCHING ALGORITHMS
+# ------------------------------------------------------------------------------
+
+def linear_search(arr: list, target) -> int:
+    """
+    Question: Search for an element in a list sequentially. Return its index.
+    
+    Example:
+        Input: arr =, target = 30
+        Output: 2 (index of 30)
+        
+    Time Complexity: O(n) - Worst case checks every element.
+    Space Complexity: O(1)
+    """
+    for index in range(len(arr)):
+        if arr[index] == target:
+            return index
+            
+    return -1  # Return -1 if target is not found
+
+
+def binary_search(sorted_arr: list, target) -> int:
+    """
+    Question: Find the index of a target in a SORTED array by repeatedly 
+              dividing the search interval in half.
+              
+    Example:
+        Input: sorted_arr =, target = 7
+        Output: 3
+        
+    Time Complexity: O(log n) - Halves the search space each step.
+    Space Complexity: O(1)
+    """
+    low = 0
+    high = len(sorted_arr) - 1
+    
+    while low <= high:
+        mid = (low + high) // 2
+        
+        if sorted_arr[mid] == target:
+            return mid
+        elif sorted_arr[mid] < target:
+            low = mid + 1  # Target is in the right half
+        else:
+            high = mid - 1  # Target is in the left half
+            
+    return -1
+
+
+
+# 4. SORTING ALGORITHMS
+
+
+def bubble_sort(arr: list) -> list:
+    """
+    Question: Sort an array by repeatedly swapping adjacent elements 
+              if they are in the wrong order.
+              
+    Example:
+        Input: [5, 1, 4, 2]
+        Output: [1, 2, 4, 5]
+        
+    Time Complexity: O(n^2) - Nested loops.
+    Space Complexity: O(1) - In-place sorting.
+    """
+    n = len(arr)
+    # Traverse through all array elements
+    for i in range(n):
+        # Last i elements are already in place
+        for j in range(0, n - i - 1):
+            # Swap if the element found is greater than the next element
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                
+    return arr
+
+
+
+# 5. RECURSION AND MATH
+
+
+def factorial(n: int) -> int:
+    """
+    Question: Calculate the product of all positive integers less than or equal to n.
+    
+    Example:
+        Input: 5 (5 * 4 * 3 * 2 * 1)
+        Output: 120
+        
+    Time Complexity: O(n)
+    Space Complexity: O(n) - Due to call stack frames in recursion.
+    """
+    # Base case
+    if n == 0 or n == 1:
+        return 1
+        
+    # Recursive case
+    return n * factorial(n - 1)
+
+#tests
+
+
+if __name__ == "__main__":
+    print("--- Running DSA Tests ---")
+    
+    # Test String Reverse
+    assert reverse_string("hello") == "olleh", "String reverse failed"
+    
+    # Test Palindrome
+    assert is_palindrome("Racecar") is True, "Palindrome test failed"
+    
+    # Test Min/Max
+    assert find_largest_and_smallest([4, 9, 2, 1, 7]) == (9, 1), "Min/Max failed"
+    
+    # Test Remove Duplicates
+    assert remove_duplicates([1, 1, 2, 3, 3]) ==, "Duplicate removal failed"
+    
+    # Test Linear Search
+    assert linear_search([5, 3, 8, 2], 8) == 2, "Linear search failed"
+    
+    # Test Binary Search
+    assert binary_search([10, 20, 30, 40, 50], 40) == 3, "Binary search failed"
+    
+    # Test Bubble Sort
+    assert bubble_sort([3, 2, 1]) ==, "Bubble sort failed"
+    
+    # Test Factorial
+    assert factorial(5) == 120, "Factorial failed"
+    
+    print("All basic DSA tests passed successfully!")
