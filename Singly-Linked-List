@@ -1,0 +1,151 @@
+
+# Singly Linked List Implementation in Python
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    # Insert at the beginning
+    def insert_at_beginning(self, data):
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+        print("Node inserted successfully.")
+
+    # Insert at the end
+    def insert_at_end(self, data):
+        new_node = Node(data)
+
+        if self.head is None:
+            self.head = new_node
+            print("Node inserted successfully.")
+            return
+
+        current = self.head
+
+        while current.next is not None:
+            current = current.next
+
+        current.next = new_node
+        print("Node inserted successfully.")
+
+    # Delete a node by value (first occurrence)
+    def delete(self, key):
+        if self.head is None:
+            print("Linked List is empty.")
+            return
+
+        if self.head.data == key:
+            self.head = self.head.next
+            print("Node deleted successfully.")
+            return
+
+        current = self.head
+
+        while current.next is not None:
+            if current.next.data == key:
+                current.next = current.next.next
+                print("Node deleted successfully.")
+                return
+
+            current = current.next
+
+        print("Element not found.")
+
+    # Search for an element
+    def search(self, key):
+        current = self.head
+        position = 1
+
+        while current is not None:
+            if current.data == key:
+                print("Element found at position:", position)
+                return
+
+            current = current.next
+            position += 1
+
+        print("Element not found.")
+
+    # Reverse the linked list
+    def reverse(self):
+        previous = None
+        current = self.head
+
+        while current is not None:
+            next_node = current.next
+            current.next = previous
+            previous = current
+            current = next_node
+
+        self.head = previous
+        print("Linked List reversed successfully.")
+
+    # Display the linked list
+    def display(self):
+        if self.head is None:
+            print("Linked List is empty.")
+            return
+
+        current = self.head
+
+        while current is not None:
+            print(current.data, end=" -> ")
+            current = current.next
+
+        print("None")
+
+
+# Main program
+ll = LinkedList()
+
+while True:
+    print("\n--- LINKED LIST OPERATIONS ---")
+    print("1. Insert at Beginning")
+    print("2. Insert at End")
+    print("3. Delete a Node")
+    print("4. Search an Element")
+    print("5. Reverse Linked List")
+    print("6. Display Linked List")
+    print("7. Exit")
+
+    choice = input("Enter your choice: ")
+
+    try:
+        if choice == "1":
+            data = int(input("Enter value: "))
+            ll.insert_at_beginning(data)
+
+        elif choice == "2":
+            data = int(input("Enter value: "))
+            ll.insert_at_end(data)
+
+        elif choice == "3":
+            key = int(input("Enter value to delete: "))
+            ll.delete(key)
+
+        elif choice == "4":
+            key = int(input("Enter value to search: "))
+            ll.search(key)
+
+        elif choice == "5":
+            ll.reverse()
+
+        elif choice == "6":
+            ll.display()
+
+        elif choice == "7":
+            print("Program terminated.")
+            break
+
+        else:
+            print("Invalid choice.")
+
+    except ValueError:
+        print("Please enter a valid integer.")
