@@ -1,0 +1,97 @@
+
+import heapq
+
+
+class Graph:
+    def __init__(self):
+        self.graph = {}
+
+    # Add a vertex
+    def add_vertex(self, vertex):
+        if vertex not in self.graph:
+            self.graph[vertex] = []
+
+    # Add an undirected weighted edge
+    def add_edge(self, u, v, weight):
+        if weight < 0:
+            raise ValueError("Negative weights are not allowed.")
+
+        self.add_vertex(u)
+        self.add_vertex(v)
+
+        self.graph[u].append((v, weight))
+        self.graph[v].append((u, weight))
+
+    # Dijkstra's shortest path algorithm
+    def dijkstra(self, start, destination):
+        if start not in self.graph or destination not in self.graph:
+            return None, float("inf")
+
+        distances = {vertex: float("inf") for vertex in self.graph}
+        parent = {vertex: None for vertex in self.graph}
+
+        distances[start] = 0
+
+        priority_queue = [(0, start)]
+
+        while priority_queue:
+            current_distance, current_vertex = heapq.heappop(
+                priority_queue
+            )
+
+            if current_distance > distances[current_vertex]:
+                continue
+
+            if current_vertex == destination:
+                break
+
+            for neighbor, weight in self.graph[current_vertex]:
+                new_distance = current_distance + weight
+
+                if new_distance < distances[neighbor]:
+                    distances[neighbor] = new_distance
+                    parent[neighbor] = current_vertex
+
+                    heapq.heappush(
+                        priority_queue,
+                        (new_distance, neighbor)
+                    )
+
+        if distances[destination] == float("inf"):
+            return None, float("inf")
+
+        # Reconstruct shortest path
+        path = []
+        current = destination
+
+        while current is not None:
+            path.append(current)
+            current = parent[current]
+
+        path.reverse()
+
+        return path, distances[destination]
+
+
+# Main program
+graph = Graph()
+
+print("Enter number of edges:")
+n = int(input())
+
+print("Enter edges (source destination weight):")
+
+for _ in range(n):
+    u, v, weight = input().split()
+    graph.add_edge(u, v, int(weight))
+
+start = input("Enter starting vertex: ")
+destination = input("Enter destination vertex: ")
+
+path, distance = graph.dijkstra(start, destination)
+
+if path is None:
+    print("No path exists between the vertices.")
+else:
+    print("Shortest Path:", " -> ".join(path))
+    print("Shortest Distance:", distance)
