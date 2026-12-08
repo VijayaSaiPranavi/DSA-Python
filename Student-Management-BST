@@ -1,0 +1,178 @@
+
+# Student Record Management System using Binary Search Tree
+
+class Node:
+    def __init__(self, student_id, name, marks):
+        self.student_id = student_id
+        self.name = name
+        self.marks = marks
+        self.left = None
+        self.right = None
+
+
+class BinarySearchTree:
+
+    def __init__(self):
+        self.root = None
+
+    # Insert a student
+    def insert(self, student_id, name, marks):
+        self.root = self._insert(
+            self.root, student_id, name, marks
+        )
+
+    def _insert(self, root, student_id, name, marks):
+        if root is None:
+            return Node(student_id, name, marks)
+
+        if student_id < root.student_id:
+            root.left = self._insert(
+                root.left, student_id, name, marks
+            )
+
+        elif student_id > root.student_id:
+            root.right = self._insert(
+                root.right, student_id, name, marks
+            )
+
+        else:
+            print("Student ID already exists!")
+
+        return root
+
+    # Search for a student
+    def search(self, student_id):
+        current = self.root
+
+        while current is not None:
+            if student_id == current.student_id:
+                return current
+
+            elif student_id < current.student_id:
+                current = current.left
+
+            else:
+                current = current.right
+
+        return None
+
+    # Find the minimum node
+    def find_min(self, root):
+        current = root
+
+        while current.left is not None:
+            current = current.left
+
+        return current
+
+    # Delete a student
+    def delete(self, student_id):
+        self.root = self._delete(self.root, student_id)
+
+    def _delete(self, root, student_id):
+        if root is None:
+            return None
+
+        if student_id < root.student_id:
+            root.left = self._delete(root.left, student_id)
+
+        elif student_id > root.student_id:
+            root.right = self._delete(root.right, student_id)
+
+        else:
+            # Case 1: No left child
+            if root.left is None:
+                return root.right
+
+            # Case 2: No right child
+            if root.right is None:
+                return root.left
+
+            # Case 3: Two children
+            successor = self.find_min(root.right)
+
+            root.student_id = successor.student_id
+            root.name = successor.name
+            root.marks = successor.marks
+
+            root.right = self._delete(
+                root.right, successor.student_id
+            )
+
+        return root
+
+    # Inorder traversal
+    def inorder(self, root):
+        if root is not None:
+            self.inorder(root.left)
+
+            print(
+                root.student_id,
+                root.name,
+                root.marks
+            )
+
+            self.inorder(root.right)
+
+
+# Main program
+bst = BinarySearchTree()
+
+while True:
+    print("\n--- STUDENT RECORD MANAGEMENT ---")
+    print("1. Insert Student")
+    print("2. Search Student")
+    print("3. Delete Student")
+    print("4. Display Students")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    try:
+        if choice == "1":
+            student_id = int(input("Enter Student ID: "))
+            name = input("Enter Student Name: ")
+            marks = float(input("Enter Marks: "))
+
+            if not 0 <= marks <= 100:
+                print("Marks must be between 0 and 100.")
+                continue
+
+            bst.insert(student_id, name, marks)
+
+        elif choice == "2":
+            student_id = int(input("Enter Student ID: "))
+            result = bst.search(student_id)
+
+            if result:
+                print("Student Found!")
+                print(result.student_id, result.name, result.marks)
+            else:
+                print("Student Not Found!")
+
+        elif choice == "3":
+            student_id = int(input("Enter Student ID: "))
+
+            if bst.search(student_id):
+                bst.delete(student_id)
+                print("Student Deleted Successfully!")
+            else:
+                print("Student Not Found!")
+
+        elif choice == "4":
+            print("\nStudent Records (Sorted by ID):")
+
+            if bst.root is None:
+                print("No records available.")
+            else:
+                bst.inorder(bst.root)
+
+        elif choice == "5":
+            print("Program Terminated.")
+            break
+
+        else:
+            print("Invalid Choice!")
+
+    except ValueError:
+        print("Please enter valid input.")
