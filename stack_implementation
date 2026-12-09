@@ -1,0 +1,61 @@
+
+# Stack Implementation using Python
+
+stack = []
+
+# Push operation
+def push():
+    value = int(input("Enter value to push: "))
+    stack.append(value)
+    print(value, "pushed into stack.")
+
+# Pop operation
+def pop():
+    if len(stack) == 0:
+        print("Stack Underflow!")
+    else:
+        print("Popped element:", stack.pop())
+
+# Peek operation
+def peek():
+    if len(stack) == 0:
+        print("Stack is empty.")
+    else:
+        print("Top element:", stack[-1])
+
+# Display operation
+def display():
+    if len(stack) == 0:
+        print("Stack is empty.")
+    else:
+        print("Stack elements:", stack[::-1])
+
+# Main program
+while True:
+    print("\n--- STACK OPERATIONS ---")
+    print("1. Push")
+    print("2. Pop")
+    print("3. Peek")
+    print("4. Display")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        push()
+
+    elif choice == "2":
+        pop()
+
+    elif choice == "3":
+        peek()
+
+    elif choice == "4":
+        display()
+
+    elif choice == "5":
+        print("Program terminated.")
+        break
+
+    else:
+        print("Invalid choice!")
